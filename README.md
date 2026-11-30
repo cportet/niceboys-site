@@ -77,9 +77,15 @@ Ajouter un objet en tête de liste :
 
 - `status` : `scheduled` (à venir), `completed` (passé), `cancelled`, `postponed`.
 - `date` au format `AAAA-MM-JJ` ; `uiDay` et `uiPlace` sont les textes affichés.
-- Le **prochain concert** affiché sur l'accueil est calculé **au moment du build** : un rebuild quotidien (5h UTC) le fait basculer tout seul une fois la date passée.
-- Après le concert : passer `status` à `completed` et ajouter si besoin la playlist vidéo :
-  `videoPlaylistUrl`, `videoPlaylistName`, `videoPlaylistTitle`.
+- `uiDay` est **vérifié au build** : jour de la semaine abrégé + numéro + mois (« Sam. 5 Décembre »).
+  S'il ne correspond pas à `date`, le build échoue avec le texte attendu.
+- Liens optionnels : `sourceUrl` = page **de l'événement** (bouton « Plus d'infos sur l'événement ») ;
+  `venueUrl` = page **du lieu** (site ou Facebook du bar, bouton « Page du lieu »). Ne pas mettre la page du lieu dans `sourceUrl`.
+  Sans aucun des deux, la carte s'affiche simplement sans lien.
+- **Tous les concerts à venir** sont affichés sur l'accueil (« Prochain(s) rendez-vous »), calculés **au moment du build**.
+- Un concert `scheduled` dont la date est passée est **automatiquement traité comme `completed`** (rebuild quotidien à 5h UTC) :
+  il quitte l'accueil, rejoint les anciens événements et la liste « Déjà sur scène à… ». Rien à modifier à la main.
+- Après le concert, ajouter si besoin la playlist vidéo : `videoPlaylistUrl`, `videoPlaylistName`, `videoPlaylistTitle`.
 
 ### Photos du groupe — `src/data/group-photos.json`
 
@@ -173,7 +179,6 @@ Remplacer `https://niceboys.pages.dev` dans :
 - `src/layouts/BaseLayout.astro` (valeur de secours)
 - `scripts/generate-sitemap.mjs` et `scripts/indexnow.mjs` (`SITE_URL`)
 - `public/robots.txt` (ligne `Sitemap:`)
-- `public/schema.json` (ancien fichier, non utilisé par les pages)
 
 Puis : déclarer le domaine dans Cloudflare Pages, ajouter la nouvelle propriété dans Google Search Console et Bing Webmaster Tools,
 et faire rediriger `niceboys.pages.dev` vers le nouveau domaine.

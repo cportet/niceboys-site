@@ -2,6 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BackHomeLink from "../components/BackHomeLink.astro";
 import EventCard from "../components/EventCard.astro";
+import EventLinks from "../components/EventLinks.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { buildMusicEventSchema } from "../data/schema";
 import { pastEvents } from "../data/events";
@@ -34,13 +35,7 @@ import { pastEvents } from "../data/events";
                 place={event.uiPlace}
                 info={event.info}
               >
-                {
-                  event.sourceUrl && (
-                    <a href={event.sourceUrl} target="_blank" rel="noopener" class="event-link">
-                      Plus d'infos sur l'événement
-                    </a>
-                  )
-                }
+                <EventLinks event={event} />
               </EventCard>
             ))
           ) : (

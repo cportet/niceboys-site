@@ -1,5 +1,17 @@
 [
   {
+    "name": "B'ART le QG",
+    "date": "2026-12-05",
+    "status": "scheduled",
+    "venueName": "B'ART le QG",
+    "locationAddress": "12 Grande Rue, 74440 Taninges, Haute-Savoie, France",
+    "info": "",
+    "uiDay": "Sam. 5 Décembre",
+    "uiPlace": "📍 Taninges (74)",
+    "venueUrl": "https://www.facebook.com/qgtaninges74",
+    "description": "Concert Nice Boys - Tribute Guns N' Roses"
+  },
+  {
     "name": "Rock N' Beer",
     "date": "2026-04-24",
     "status": "completed",

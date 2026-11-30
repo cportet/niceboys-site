@@ -19,6 +19,16 @@ const members = [
   { name: "Jimmy", jobTitle: "Batteur", sameAs: "https://www.facebook.com/jimmy.cerullo" }
 ];
 
+/** Lieu du concert (avec sa page officielle si connue). */
+function buildPlace(event: SiteEvent): JsonLdObject {
+  return {
+    "@type": "Place",
+    name: event.venueName,
+    address: event.locationAddress,
+    ...(event.venueUrl ? { url: event.venueUrl } : {})
+  };
+}
+
 const eventDescription = (event: SiteEvent) => (event.info ? `${event.description} — ${event.info}` : event.description);
 
 /** Concert résumé, imbriqué dans le MusicGroup. */
@@ -32,11 +42,7 @@ function nestedEvent(event: SiteEvent): JsonLdObject {
       "@type": "MusicGroup",
       name: "Nice Boys"
     },
-    location: {
-      "@type": "Place",
-      name: event.venueName,
-      address: event.locationAddress
-    },
+    location: buildPlace(event),
     description: eventDescription(event),
     url: event.sourceUrl || event.videoPlaylistUrl || SITE_URL
   };
@@ -96,11 +102,7 @@ export function buildMusicEventSchema(event: SiteEvent): JsonLdObject {
     description: eventDescription(event),
     image: [SHARE_IMAGE_URL],
     url: event.sourceUrl || `${SITE_URL}/`,
-    location: {
-      "@type": "Place",
-      name: event.venueName,
-      address: event.locationAddress
-    },
+    location: buildPlace(event),
     performer: {
       "@type": "MusicGroup",
       name: "Nice Boys",

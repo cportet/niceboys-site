@@ -1,0 +1,28 @@
+---
+// Liens d'un concert : page de l'événement (sourceUrl) et/ou page du lieu (venueUrl).
+// N'affiche rien si aucun des deux n'est renseigné.
+import type { SiteEvent } from "../data/events";
+
+interface Props {
+  event: SiteEvent;
+}
+
+const { event } = Astro.props;
+---
+
+{
+  (event.sourceUrl || event.venueUrl) && (
+    <div class="event-links">
+      {event.sourceUrl && (
+        <a href={event.sourceUrl} target="_blank" rel="noopener" class="event-link">
+          Plus d'infos sur l'événement
+        </a>
+      )}
+      {event.venueUrl && (
+        <a href={event.venueUrl} target="_blank" rel="noopener" class="event-link" title={`Page de ${event.venueName}`}>
+          Page du lieu
+        </a>
+      )}
+    </div>
+  )
+}

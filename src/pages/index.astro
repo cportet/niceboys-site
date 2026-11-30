@@ -1,6 +1,7 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import EventCard from "../components/EventCard.astro";
+import EventLinks from "../components/EventLinks.astro";
 import EventsSection from "../components/EventsSection.astro";
 import GroupCarousel from "../components/GroupCarousel.astro";
 import VideoPlaylistLink from "../components/VideoPlaylistLink.astro";
@@ -10,7 +11,7 @@ import {
   featuredVideoEvents,
   hasMoreVideoEvents,
   pastEvents,
-  upcomingEvent
+  upcomingEvents
 } from "../data/events";
 
 // Lieux déjà joués (texte local pour le SEO), dédoublonnés, du plus récent au plus ancien
@@ -23,8 +24,8 @@ const playedPlaces = [
 ];
 
 const musicGroupSchema = buildMusicGroupSchema();
-// Prochain concert en MusicEvent autonome : éligible aux résultats enrichis "Événements" de Google
-const upcomingEventSchema = upcomingEvent ? buildMusicEventSchema(upcomingEvent) : null;
+// Concerts à venir en MusicEvent autonomes : éligibles aux résultats enrichis "Événements" de Google
+const upcomingEventsSchema = upcomingEvents.map(buildMusicEventSchema);
 ---
 
 <BaseLayout
@@ -32,7 +33,7 @@ const upcomingEventSchema = upcomingEvent ? buildMusicEventSchema(upcomingEvent)
   canonicalPath="/"
 >
   <JsonLd slot="head" data={musicGroupSchema} />
-  {upcomingEventSchema && <JsonLd slot="head" data={upcomingEventSchema} />}
+  {upcomingEventsSchema.length > 0 && <JsonLd slot="head" data={upcomingEventsSchema} />}
 
   <main class="container">
     <section class="intro intro--wide">
@@ -76,16 +77,20 @@ const upcomingEventSchema = upcomingEvent ? buildMusicEventSchema(upcomingEvent)
       <GroupCarousel />
     </section>
 
-    <EventsSection title="Prochain rendez-vous">
+    <EventsSection title={upcomingEvents.length > 1 ? "Prochains rendez-vous" : "Prochain rendez-vous"}>
       {
-        upcomingEvent ? (
-          <EventCard
-            year={String(new Date(upcomingEvent.date).getFullYear())}
-            day={upcomingEvent.uiDay}
-            title={upcomingEvent.name}
-            place={upcomingEvent.uiPlace}
-            info={upcomingEvent.info}
-          />
+        upcomingEvents.length > 0 ? (
+          upcomingEvents.map((event) => (
+            <EventCard
+              year={String(new Date(event.date).getFullYear())}
+              day={event.uiDay}
+              title={event.name}
+              place={event.uiPlace}
+              info={event.info}
+            >
+              <EventLinks event={event} />
+            </EventCard>
+          ))
         ) : (
           <EventCard year="Bientôt" day="À venir" title="Annonce prochainement" />
         )
