@@ -3,6 +3,8 @@ import contactConfig from "../data/contact.json";
 
 const bookingSubject = encodeURIComponent(contactConfig.bookingSubject);
 const bookingMailto = `mailto:${contactConfig.bookingEmail}?subject=${bookingSubject}`;
+// Année du build : le rebuild quotidien la met à jour seule au 1er janvier
+const currentYear = new Date().getFullYear();
 ---
 
 <footer>
@@ -11,7 +13,7 @@ const bookingMailto = `mailto:${contactConfig.bookingEmail}?subject=${bookingSub
       <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Installer l'app Nice Boys
     </button>
     <p>
-      ©️ 2026 – Nice Boys – Tribute Guns N' Roses — <a id="contact-link" href={bookingMailto}>Contact</a>
+      ©️ {currentYear} – Nice Boys – Tribute Guns N' Roses — <a id="contact-link" href={bookingMailto}>Contact</a>
     </p>
   </div>
 </footer>

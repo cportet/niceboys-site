@@ -536,6 +536,12 @@ a.iconlink:hover{
 
 .event-link:hover { text-decoration: underline; }
 
+.event-links {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.5rem;
+}
+
 .inline-link {
   color: var(--accent);
   text-decoration: none;
