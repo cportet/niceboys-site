@@ -62,7 +62,8 @@ jobs:
 
       - name: Preview URL
         if: github.event_name == 'pull_request'
-        run: echo "Prévisualisation : ${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
+        run: |
+          echo "Prévisualisation : ${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
 
       # Signale les pages à Bing & co (IndexNow). Pas sur le rebuild quotidien :
       # IndexNow demande de ne signaler que les mises à jour réelles.
