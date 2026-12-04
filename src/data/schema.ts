@@ -1,7 +1,8 @@
 // Données structurées (JSON-LD schema.org) du site, construites à partir des données réelles
-// (events.json, contact.json). Utilisées via le composant <JsonLd data={...} />.
+// (events.json, contact.json, members.json). Utilisées via le composant <JsonLd data={...} />.
 import contactConfig from "./contact.json";
 import { eventStatusMap, eventsByDateDesc, type SiteEvent } from "./events";
+import { members } from "./members";
 
 // Point unique à changer le jour où le groupe aura son propre nom de domaine
 export const SITE_URL = "https://niceboys.pages.dev";
@@ -11,13 +12,13 @@ export type JsonLdObject = Record<string, unknown>;
 
 const bookingMailto = `mailto:${contactConfig.bookingEmail}?subject=${encodeURIComponent(contactConfig.bookingSubject)}`;
 
-const members = [
-  { name: "Cédric", jobTitle: "Chanteur principal", sameAs: "https://www.facebook.com/profile.php?id=100046665590020" },
-  { name: "Alexis", jobTitle: "Guitariste principal", sameAs: "https://www.instagram.com/alex.mrta" },
-  { name: "Trystan", jobTitle: "Guitariste rythmique", sameAs: "https://www.instagram.com/trystan_portet" },
-  { name: "Laurent", jobTitle: "Bassiste", sameAs: "https://www.facebook.com/laurent.achard" },
-  { name: "Jimmy", jobTitle: "Batteur", sameAs: "https://www.facebook.com/jimmy.cerullo" }
-];
+// Membres : même source que les cartes de la page "Le groupe & booking" (members.json)
+const memberPersons = members.map((member) => ({
+  name: member.name,
+  jobTitle: member.jobTitle,
+  ...(member.photo ? { image: new URL(member.photo, SITE_URL).toString() } : {}),
+  ...(member.links.length > 0 ? { sameAs: member.links.map((link) => link.url) } : {})
+}));
 
 /** Lieu du concert (avec sa page officielle si connue). */
 function buildPlace(event: SiteEvent): JsonLdObject {
@@ -75,7 +76,7 @@ export function buildMusicGroupSchema(): JsonLdObject {
       "@type": "Place",
       name: "Ain, Auvergne-Rhône-Alpes, France"
     },
-    musicGroupMember: members.map((member) => ({ "@type": "Person", ...member })),
+    musicGroupMember: memberPersons.map((member) => ({ "@type": "Person", ...member })),
     sameAs: ["https://www.facebook.com/profile.php?id=100046665590020", "https://www.instagram.com/_the_nice_boys_"],
     event: eventsByDateDesc.map(nestedEvent),
     location: {

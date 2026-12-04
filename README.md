@@ -98,7 +98,21 @@ Adresse e-mail et objet du mail de contact, utilisés partout sur le site.
 
 ### Membres du groupe
 
-Deux endroits : la liste affichée dans `src/pages/groupe.astro` et les données structurées dans `src/data/schema.ts` (`members`).
+Un seul endroit : `src/data/members.json`. Il alimente les cartes de la page « Le groupe & booking » **et** les données structurées (JSON-LD `musicGroupMember`).
+
+```json
+{
+  "name": "Prénom",
+  "role": "Texte affiché (ex. Guitare lead)",
+  "jobTitle": "Intitulé pour les moteurs (ex. Guitariste principal)",
+  "photo": "/images/members/prenom.jpg",
+  "links": ["https://www.instagram.com/…", "https://www.facebook.com/…"]
+}
+```
+
+- `photo` : image carrée dans `public/images/members/` (400×400 px suffit). Vide = initiale sur fond de flammes.
+- `links` : autant de profils perso que voulu ; l'icône est choisie d'après l'adresse (Facebook, Instagram, TikTok, YouTube, X, LinkedIn, SoundCloud, Spotify, sinon icône de lien).
+- Ne mettre que des profils que la personne accepte d'afficher.
 
 ### Mentions légales
 
