@@ -48,6 +48,13 @@ const upcomingEventsSchema = upcomingEvents.map(buildMusicEventSchema);
           </article>
         )
       }
+      {
+        pastEvents.length > 0 && (
+          <p class="section-action">
+            <a class="inline-link" href="/anciens-evenements/">Tous nos anciens concerts</a>
+          </p>
+        )
+      }
     </section>
 
     <section class="block">
@@ -80,11 +87,13 @@ const upcomingEventsSchema = upcomingEvents.map(buildMusicEventSchema);
       <div class="videos">
         {featuredVideoEvents.map((event) => (event.videoPlaylistUrl ? <VideoCard event={event} /> : null))}
       </div>
-      <p class="section-action">
-        {hasMoreVideoEvents && <a class="inline-link" href="/concerts-videos/">Voir plus de vidéos</a>}
-        {hasMoreVideoEvents && pastEvents.length > 0 && <span class="sep">·</span>}
-        {pastEvents.length > 0 && <a class="inline-link" href="/anciens-evenements/">Nos anciens événements</a>}
-      </p>
+      {
+        hasMoreVideoEvents && (
+          <p class="section-action">
+            <a class="inline-link" href="/concerts-videos/">Voir plus de vidéos</a>
+          </p>
+        )
+      }
     </section>
 
     <section class="block">
