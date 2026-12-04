@@ -12,13 +12,21 @@ export type JsonLdObject = Record<string, unknown>;
 
 const bookingMailto = `mailto:${contactConfig.bookingEmail}?subject=${encodeURIComponent(contactConfig.bookingSubject)}`;
 
-// Membres : même source que les cartes de la page "Le groupe & booking" (members.json)
-const memberPersons = members.map((member) => ({
-  name: member.name,
-  jobTitle: member.jobTitle,
-  ...(member.photo ? { image: new URL(member.photo, SITE_URL).toString() } : {}),
-  ...(member.links.length > 0 ? { sameAs: member.links.map((link) => link.url) } : {})
-}));
+// Pages officielles du groupe (Facebook, Instagram)
+const GROUP_SAME_AS = ["https://www.facebook.com/profile.php?id=100046665590020", "https://www.instagram.com/_the_nice_boys_"];
+
+// Membres : même source que les cartes de la page "Le groupe & booking" (members.json).
+// Une page du groupe affichée sur la carte d'un membre n'est pas son profil perso :
+// elle est exclue de son "sameAs" pour ne pas confondre la personne et le groupe.
+const memberPersons = members.map((member) => {
+  const sameAs = member.links.map((link) => link.url).filter((url) => !GROUP_SAME_AS.includes(url));
+  return {
+    name: member.name,
+    jobTitle: member.jobTitle,
+    ...(member.photo ? { image: new URL(member.photo, SITE_URL).toString() } : {}),
+    ...(sameAs.length > 0 ? { sameAs } : {})
+  };
+});
 
 /** Lieu du concert (avec sa page officielle si connue). */
 function buildPlace(event: SiteEvent): JsonLdObject {
@@ -77,7 +85,7 @@ export function buildMusicGroupSchema(): JsonLdObject {
       name: "Ain, Auvergne-Rhône-Alpes, France"
     },
     musicGroupMember: memberPersons.map((member) => ({ "@type": "Person", ...member })),
-    sameAs: ["https://www.facebook.com/profile.php?id=100046665590020", "https://www.instagram.com/_the_nice_boys_"],
+    sameAs: GROUP_SAME_AS,
     event: eventsByDateDesc.map(nestedEvent),
     location: {
       "@type": "Place",
