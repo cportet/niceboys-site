@@ -1,10 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import EventCard from "../components/EventCard.astro";
-import EventLinks from "../components/EventLinks.astro";
-import EventsSection from "../components/EventsSection.astro";
+import GigCard from "../components/GigCard.astro";
 import GroupCarousel from "../components/GroupCarousel.astro";
-import VideoPlaylistLink from "../components/VideoPlaylistLink.astro";
+import VideoCard from "../components/VideoCard.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { buildMusicEventSchema, buildMusicGroupSchema } from "../data/schema";
 import {
@@ -35,94 +33,60 @@ const upcomingEventsSchema = upcomingEvents.map(buildMusicEventSchema);
   <JsonLd slot="head" data={musicGroupSchema} />
   {upcomingEventsSchema.length > 0 && <JsonLd slot="head" data={upcomingEventsSchema} />}
 
-  <main class="container">
-    <section class="intro intro--wide">
-      <p class="margin-bottom">
+  <main class="container home">
+    <section class="next-gigs" aria-label={upcomingEvents.length > 1 ? "Prochains rendez-vous" : "Prochain rendez-vous"}>
+      {
+        upcomingEvents.length > 0 ? (
+          upcomingEvents.map((event) => <GigCard event={event} />)
+        ) : (
+          <article class="gig gig--empty">
+            <div class="gig__body">
+              <p class="gig__tag">Prochain rendez-vous</p>
+              <h3 class="poster">Annonce prochainement</h3>
+              <p class="gig__where">Suivez-nous sur Facebook et Instagram pour ne rien rater.</p>
+            </div>
+          </article>
+        )
+      }
+      {
+        pastEvents.length > 0 && (
+          <p class="section-action">
+            <a class="inline-link" href="/anciens-evenements/">Tous nos anciens concerts</a>
+          </p>
+        )
+      }
+    </section>
+
+    <section class="block">
+      <h2 class="poster">Le groupe</h2>
+      <p class="intro intro--wide">
         <strong>Nice Boys</strong> est un <strong>tribute band Guns N' Roses</strong> basé dans l'Ain (01), en Auvergne-Rhône-Alpes.
         Welcome to the Jungle, Sweet Child O' Mine, Paradise City… on fait revivre les classiques des Guns en live
         dans les bars, festivals, salles de concert et événements privés, de l'Ain à Lyon et partout en France.
       </p>
       {
         playedPlaces.length > 0 && (
-          <p class="margin-bottom">
-            Déjà sur scène à {playedPlaces.join(", ")}.
-            Pour nous faire jouer chez vous : <a class="inline-link" href="/groupe/">le groupe & booking</a>.
-          </p>
+          <ul class="chips" role="list" aria-label="Déjà sur scène à">
+            <li class="chip chip--label">Déjà sur scène à</li>
+            {playedPlaces.map((place) => <li class="chip">{place}</li>)}
+          </ul>
         )
       }
+      <p class="section-action">
+        Pour nous faire jouer chez vous : <a class="inline-link" href="/groupe/">le groupe & booking</a>
+      </p>
     </section>
 
-    <section class="socials">
-      <h2>Nous retrouver</h2>
-
-      <a href="https://www.facebook.com/profile.php?id=100046665590020" class="card" target="_blank" rel="noopener">
-        <div class="icon"><i class="fab fa-facebook-f"></i></div>
-        <div class="card-content">
-          <div class="card-title">Facebook</div>
-          <div class="card-subtitle">Suivez l'actualité & les annonces</div>
-        </div>
-      </a>
-
-      <a href="https://www.instagram.com/_the_nice_boys_" class="card" target="_blank" rel="noopener">
-        <div class="icon"><i class="fab fa-instagram"></i></div>
-        <div class="card-content">
-          <div class="card-title">Instagram</div>
-          <div class="card-subtitle">Photos & stories concerts</div>
-        </div>
-      </a>
-    </section>
-
-    <section class="team">
-      <h2>Le groupe en images</h2>
+    <section class="block team">
+      <h2 class="poster">En images</h2>
       <GroupCarousel />
     </section>
 
-    <EventsSection title={upcomingEvents.length > 1 ? "Prochains rendez-vous" : "Prochain rendez-vous"}>
-      {
-        upcomingEvents.length > 0 ? (
-          upcomingEvents.map((event) => (
-            <EventCard
-              year={String(new Date(event.date).getFullYear())}
-              day={event.uiDay}
-              title={event.name}
-              place={event.uiPlace}
-              info={event.info}
-            >
-              <EventLinks event={event} />
-            </EventCard>
-          ))
-        ) : (
-          <EventCard year="Bientôt" day="À venir" title="Annonce prochainement" />
-        )
-      }
-      {
-        pastEvents.length > 0 && (
-          <p class="section-action">
-            <a class="inline-link" href="/anciens-evenements/">Nos anciens événements</a>
-          </p>
-        )
-      }
-    </EventsSection>
-
-    <EventsSection title="Nos concerts en vidéo">
-      {
-        featuredVideoEvents.map((event) => (
-          event.videoPlaylistUrl ? (
-            <EventCard
-              year={String(new Date(event.date).getFullYear())}
-              day={event.uiDay}
-              title={event.name}
-              place={event.uiPlace}
-              info={event.info}
-            >
-              <VideoPlaylistLink
-                href={event.videoPlaylistUrl}
-                title={event.videoPlaylistTitle || `Playlist du concert - ${event.name}`}
-              />
-            </EventCard>
-          ) : null
-        ))
-      }
+    <section class="block" id="videos">
+      <h2 class="poster">Concerts en vidéo</h2>
+      <div class="videos">
+        {featuredVideoEvents.map((event) => (event.videoPlaylistUrl ? <VideoCard event={event} /> : null))}
+      </div>
       {
         hasMoreVideoEvents && (
           <p class="section-action">
@@ -130,6 +94,29 @@ const upcomingEventsSchema = upcomingEvents.map(buildMusicEventSchema);
           </p>
         )
       }
-    </EventsSection>
+    </section>
+
+    <section class="block">
+      <h2 class="poster">Nous retrouver</h2>
+      <div class="socials">
+        <a href="https://www.facebook.com/profile.php?id=100046665590020" class="card" target="_blank" rel="noopener">
+          <div class="icon"><i class="fab fa-facebook-f"></i></div>
+          <div class="card-content">
+            <div class="card-title">Facebook</div>
+            <div class="card-subtitle">Suivez l'actualité & les annonces</div>
+          </div>
+          <i class="fa-solid fa-arrow-right card-arrow" aria-hidden="true"></i>
+        </a>
+
+        <a href="https://www.instagram.com/_the_nice_boys_" class="card" target="_blank" rel="noopener">
+          <div class="icon"><i class="fab fa-instagram"></i></div>
+          <div class="card-content">
+            <div class="card-title">Instagram</div>
+            <div class="card-subtitle">Photos & stories concerts</div>
+          </div>
+          <i class="fa-solid fa-arrow-right card-arrow" aria-hidden="true"></i>
+        </a>
+      </div>
+    </section>
   </main>
 </BaseLayout>

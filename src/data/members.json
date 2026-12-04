@@ -1,0 +1,49 @@
+[
+  {
+    "name": "Cédric",
+    "role": "Chant, leader",
+    "jobTitle": "Chanteur principal",
+    "photo": "",
+    "links": [
+      "https://www.facebook.com/profile.php?id=100046665590020"
+    ]
+  },
+  {
+    "name": "Alexis",
+    "role": "Guitare lead",
+    "jobTitle": "Guitariste principal",
+    "photo": "",
+    "links": [
+      "https://www.instagram.com/alex.mrta",
+      "https://www.facebook.com/share/19rxn14T4X/"
+    ]
+  },
+  {
+    "name": "Trystan",
+    "role": "Guitare rythmique",
+    "jobTitle": "Guitariste rythmique",
+    "photo": "",
+    "links": [
+      "https://www.instagram.com/trystan_portet",
+      "https://www.facebook.com/share/1FMzoebEgX/"
+    ]
+  },
+  {
+    "name": "Laurent",
+    "role": "Basse",
+    "jobTitle": "Bassiste",
+    "photo": "",
+    "links": [
+      "https://www.facebook.com/laurent.achard"
+    ]
+  },
+  {
+    "name": "Jimmy",
+    "role": "Batterie",
+    "jobTitle": "Batteur",
+    "photo": "",
+    "links": [
+      "https://www.facebook.com/jimmy.cerullo"
+    ]
+  }
+]

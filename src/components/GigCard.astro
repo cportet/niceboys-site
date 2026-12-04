@@ -1,0 +1,47 @@
+---
+// Concert à venir, mis en avant façon affiche (accueil).
+import type { SiteEvent } from "../data/events";
+
+interface Props {
+  event: SiteEvent;
+}
+
+const { event } = Astro.props;
+
+const date = new Date(`${event.date}T12:00:00Z`);
+const format = (options: Intl.DateTimeFormatOptions) =>
+  date.toLocaleDateString("fr-FR", { timeZone: "UTC", ...options });
+const weekday = format({ weekday: "long" });
+const dayNumber = format({ day: "numeric" });
+const month = format({ month: "long" });
+const address = event.locationAddress.replace(/,\s*France$/u, "");
+const info = event.info.trim();
+---
+
+<article class="gig">
+  <div class="gig__date poster" aria-label={`${weekday} ${dayNumber} ${month}`}>
+    <span class="gig__weekday">— {weekday} —</span>
+    <span class="gig__day">{dayNumber}</span>
+    <span class="gig__month">{month}</span>
+  </div>
+  <div class="gig__body">
+    <p class="gig__tag">Prochain rendez-vous</p>
+    <h3 class="poster">Au {event.venueName}</h3>
+    <p class="gig__where">{address}</p>
+    {info && <p class="gig__time">— {info} —</p>}
+  </div>
+  {
+    (event.sourceUrl || event.venueUrl) && (
+      <div class="gig__links">
+        {event.sourceUrl && (
+          <a href={event.sourceUrl} target="_blank" rel="noopener" class="btn btn--gold">L'événement</a>
+        )}
+        {event.venueUrl && (
+          <a href={event.venueUrl} target="_blank" rel="noopener" class="btn btn--ghost" title={`Page de ${event.venueName}`}>
+            Page du lieu
+          </a>
+        )}
+      </div>
+    )
+  }
+</article>

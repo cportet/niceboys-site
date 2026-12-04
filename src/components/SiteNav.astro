@@ -11,7 +11,12 @@ const currentPath = normalizePath(Astro.url.pathname);
 ---
 
 <nav class="site-nav" aria-label="Navigation principale">
-  <div class="container">
+  <div class="container site-nav__bar">
+    <a href="/" class="site-nav__brand">
+      <img src="/logo-transparent.webp" alt="" width="46" height="40" decoding="async" />
+      <span>NICE BOYS</span>
+    </a>
+
     <ul class="site-nav__list" role="list">
       {
         navItems.map((item) => {
@@ -28,8 +33,8 @@ const currentPath = normalizePath(Astro.url.pathname);
     </ul>
 
     <details class="site-nav__mobile">
-      <summary class="site-nav__toggle">
-        <i class="fa-solid fa-bars" aria-hidden="true"></i> Menu
+      <summary class="site-nav__toggle" aria-label="Menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
       </summary>
       <ul class="site-nav__mobile-list" role="list">
         {

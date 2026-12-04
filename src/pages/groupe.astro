@@ -3,6 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import JsonLd from "../components/JsonLd.astro";
 import contactConfig from "../data/contact.json";
 import { buildMusicGroupSchema } from "../data/schema";
+import { members } from "../data/members";
 
 const bookingSubject = encodeURIComponent(contactConfig.bookingSubject);
 const bookingMailto = `mailto:${contactConfig.bookingEmail}?subject=${bookingSubject}`;
@@ -31,14 +32,33 @@ const bookingMailto = `mailto:${contactConfig.bookingEmail}?subject=${bookingSub
       </p>
     </section>
 
-    <section class="team team--wide">
+    <section class="team">
       <h2>Composition</h2>
-      <ul>
-        <li><strong>Cédric : </strong>Chant, leader</li>
-        <li><strong>Alexis : </strong>Guitare lead</li>
-        <li><strong>Trystan : </strong>Guitare rythmique</li>
-        <li><strong>Laurent : </strong>Basse</li>
-        <li><strong>Jimmy : </strong>Batterie</li>
+      <ul class="members" role="list">
+        {
+          members.map((member) => (
+            <li class="member">
+              <div class="member__avatar">
+                {member.photo ? (
+                  <img src={member.photo} alt={`${member.name}, ${member.role.toLowerCase()} des Nice Boys`} width="104" height="104" loading="lazy" decoding="async" />
+                ) : (
+                  <span aria-hidden="true">{member.name.charAt(0)}</span>
+                )}
+              </div>
+              <h3 class="member__name poster">{member.name}</h3>
+              <p class="member__role">{member.role}</p>
+              {member.links.length > 0 && (
+                <div class="member__links">
+                  {member.links.map((link) => (
+                    <a href={link.url} target="_blank" rel="noopener" aria-label={`${member.name} sur ${link.network}`} title={`${member.name} sur ${link.network}`}>
+                      <i class={link.icon} aria-hidden="true"></i>
+                    </a>
+                  ))}
+                </div>
+              )}
+            </li>
+          ))
+        }
       </ul>
     </section>
 
