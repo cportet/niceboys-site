@@ -75,6 +75,10 @@ h2::before, h2::after,
   box-shadow: 2px 2px 0 #000;
 }
 .page-title { margin-top: 3rem; }
+/* Petits écrans : un long titre de page passe sur deux lignes, les tirets le gêneraient */
+@media (max-width: 480px) {
+  .page-title::before, .page-title::after { display: none; }
+}
 
 p.align-left{
   text-align: left;
