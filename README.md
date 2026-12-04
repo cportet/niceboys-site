@@ -115,7 +115,9 @@ Deux endroits : la liste affichée dans `src/pages/groupe.astro` et les données
 | Push / fusion sur `main` (hors fichiers `.md`) | ✅ | ✅ |
 | Lancement manuel (onglet *Actions* → *Run workflow*) | ✅ | ✅ |
 | Tous les jours à 5h UTC | ✅ | ❌ (IndexNow ne veut que les vraies mises à jour) |
+| Pull request vers `main` | ✅ en **prévisualisation** sur `https://<branche>.niceboys.pages.dev` (la prod n'est pas touchée) | ❌ |
 
+- L'adresse de prévisualisation d'une PR est affichée dans le résumé du run (onglet *Actions*).
 - Secrets GitHub requis : `CLOUDFLARE_API_TOKEN` (permission *Cloudflare Pages: Edit*) et `CLOUDFLARE_ACCOUNT_ID`.
 - Les modifications de fichiers Markdown seuls (`*.md`, comme ce README) ne déclenchent pas de déploiement.
 - Si un run échoue sans qu'aucun job n'ait démarré (raté côté GitHub) : *Actions* → *Re-run jobs*.

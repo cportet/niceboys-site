@@ -3,6 +3,8 @@
 #
 # Déclencheurs :
 #  - push sur main
+#  - pull request vers main : déploiement de prévisualisation sur
+#    https://<branche>.niceboys.pages.dev (le site en production n'est pas touché)
 #  - lancement manuel (onglet Actions)
 #  - tous les jours à 5h UTC : le "Prochain rendez-vous" est calculé au build,
 #    un rebuild quotidien fait basculer automatiquement un concert passé.
@@ -18,12 +20,16 @@ on:
     # Les changements de documentation seule (README…) ne changent pas le site : pas de déploiement
     paths-ignore:
       - "**.md"
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - "**.md"
   workflow_dispatch:
   schedule:
     - cron: "0 5 * * *"
 
 concurrency:
-  group: pages-deploy
+  group: pages-deploy-${{ github.event_name == 'pull_request' && github.head_ref || 'main' }}
   cancel-in-progress: true
 
 jobs:
@@ -46,16 +52,22 @@ jobs:
       - run: npm run build
 
       - name: Deploy
+        id: deploy
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=niceboys --branch=main --commit-dirty=true
+          # Pull request : déploiement de prévisualisation sur la branche, jamais sur main
+          command: pages deploy dist --project-name=niceboys --branch=${{ github.event_name == 'pull_request' && github.head_ref || 'main' }} --commit-dirty=true
+
+      - name: Preview URL
+        if: github.event_name == 'pull_request'
+        run: echo "Prévisualisation : ${{ steps.deploy.outputs.deployment-url }}" >> "$GITHUB_STEP_SUMMARY"
 
       # Signale les pages à Bing & co (IndexNow). Pas sur le rebuild quotidien :
       # IndexNow demande de ne signaler que les mises à jour réelles.
       # En cas d'échec, le déploiement reste valide (continue-on-error).
       - name: Notify IndexNow
-        if: github.event_name != 'schedule'
+        if: github.event_name != 'schedule' && github.event_name != 'pull_request'
         continue-on-error: true
         run: node scripts/indexnow.mjs

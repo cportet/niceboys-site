@@ -1,35 +1,38 @@
 ---
-// Sur l'accueil, le nom du groupe est le H1 de la page.
-// Sur les autres pages, chaque page porte son propre H1 (titre de la page).
+// En-tête "affiche" sur flammes : uniquement sur l'accueil, où le nom du groupe est le H1.
+// Les autres pages commencent directement par leur propre H1 (titre de la page).
 const isHome = Astro.url.pathname === "/";
 ---
 
-<header>
-  <div class="container">
-    <div class="logo-wrapper">
-      <img
-        src="/logo.webp"
-        alt="Logo Nice Boys"
-        title="Nice Boys - Tribute Guns N' Roses"
-        class="logo"
-        width="400"
-        height="347"
-        fetchpriority="high"
-        decoding="async"
-      />
-    </div>
-    {
-      isHome ? (
-        <h1 class="hero-heading">
-          <span class="hero-title">NICE BOYS</span>
-          <span class="subtitle">Tribute Guns N' Roses</span>
-        </h1>
-      ) : (
-        <>
-          <p class="hero-title">NICE BOYS</p>
-          <p class="subtitle">Tribute Guns N' Roses</p>
-        </>
-      )
-    }
-  </div>
-</header>
+{
+  isHome && (
+    <header class="hero">
+      <div class="container hero__inner">
+        <div class="hero__text">
+          <h1 class="hero-heading">
+            <span class="hero-title poster">Nice<br />Boys</span>
+            <span class="subtitle poster">Tribute Guns N' Roses</span>
+          </h1>
+          <p class="hero__lead">
+            Welcome to the Jungle, Sweet Child O' Mine, Paradise City… les classiques des Guns en live,
+            de l'Ain à Lyon et partout en France.
+          </p>
+          <div class="hero__cta">
+            <a href="/groupe/" class="btn btn--gold">Nous faire jouer</a>
+            <a href="#videos" class="btn btn--ghost">Voir les vidéos</a>
+          </div>
+        </div>
+        <img
+          src="/logo-transparent.webp"
+          alt="Logo Nice Boys"
+          title="Nice Boys - Tribute Guns N' Roses"
+          class="hero__logo"
+          width="480"
+          height="417"
+          fetchpriority="high"
+          decoding="async"
+        />
+      </div>
+    </header>
+  )
+}

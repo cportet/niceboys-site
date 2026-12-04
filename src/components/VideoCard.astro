@@ -1,0 +1,35 @@
+---
+// Carte "playlist vidéo d'un concert" (accueil).
+import type { SiteEvent } from "../data/events";
+
+interface Props {
+  event: SiteEvent;
+}
+
+const { event } = Astro.props;
+
+const date = new Date(`${event.date}T12:00:00Z`);
+const dateLabel = date.toLocaleDateString("fr-FR", {
+  timeZone: "UTC",
+  weekday: "short",
+  day: "numeric",
+  month: "long",
+  year: "numeric"
+});
+const place = event.uiPlace.replace(/^📍\s*/u, "").trim();
+---
+
+<a
+  href={event.videoPlaylistUrl}
+  target="_blank"
+  rel="noopener"
+  class="vcard"
+  title={event.videoPlaylistTitle || `Playlist du concert - ${event.name}`}
+>
+  <span class="vcard__thumb"><span class="vcard__play" aria-hidden="true"></span></span>
+  <span class="vcard__body">
+    <span class="vcard__date">{dateLabel}</span>
+    <span class="vcard__title">{event.name}</span>
+    <span class="vcard__place">{place}</span>
+  </span>
+</a>

@@ -2,6 +2,7 @@
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 import SiteNav from "../components/SiteNav.astro";
+import SiteTopbar from "../components/SiteTopbar.astro";
 import "../styles/styles.css";
 
 interface Props {
@@ -58,6 +59,7 @@ const enableThirdPartyScripts = import.meta.env.PUBLIC_ENABLE_THIRD_PARTY_SCRIPT
     <meta name="twitter:image" content={shareImageUrl} />
 
     <meta name="theme-color" content="#000000" />
+    <link rel="preload" href="/logo-transparent.webp" as="image" type="image/webp" />
     <link rel="icon" href="/favicon.ico" type="image/x-icon" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
@@ -68,7 +70,7 @@ const enableThirdPartyScripts = import.meta.env.PUBLIC_ENABLE_THIRD_PARTY_SCRIPT
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@300;400;500;600;700&display=swap" />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
@@ -116,8 +118,9 @@ const enableThirdPartyScripts = import.meta.env.PUBLIC_ENABLE_THIRD_PARTY_SCRIPT
     <slot name="head" />
   </head>
   <body>
-    <SiteHeader />
+    <SiteTopbar />
     <SiteNav />
+    <SiteHeader />
     <slot />
     {includeFooter && <SiteFooter />}
   </body>

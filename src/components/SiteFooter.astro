@@ -7,8 +7,10 @@ const bookingMailto = `mailto:${contactConfig.bookingEmail}?subject=${bookingSub
 const currentYear = new Date().getFullYear();
 ---
 
-<footer>
+<footer class="site-footer">
   <div class="container">
+    <p class="site-footer__slogan poster" aria-hidden="true">Welcome to the <span class="gold">F***ing</span> Jungle</p>
+    <p class="site-footer__booking"><a class="btn btn--gold" href={bookingMailto}>Booking : nous contacter</a></p>
     <button type="button" class="install-app" data-install-app hidden>
       <i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i> Installer l'app Nice Boys
     </button>
