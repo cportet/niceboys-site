@@ -1,6 +1,6 @@
 ---
 // Concert à venir, mis en avant façon affiche (accueil).
-import type { SiteEvent } from "../data/events";
+import { concertPath, type SiteEvent } from "../data/events";
 
 interface Props {
   event: SiteEvent;
@@ -26,7 +26,7 @@ const info = event.info.trim();
   </div>
   <div class="gig__body">
     <p class="gig__tag">Prochain rendez-vous</p>
-    <h3 class="poster">Au {event.venueName}</h3>
+    <h3 class="poster"><a href={concertPath(event)} class="gig__title-link">Au {event.venueName}</a></h3>
     <p class="gig__where">{address}</p>
     {info && <p class="gig__time">— {info} —</p>}
   </div>

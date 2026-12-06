@@ -6,7 +6,7 @@ import EventLinks from "../components/EventLinks.astro";
 import ConcertVideosStub from "../components/ConcertVideosStub.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { buildMusicEventSchema } from "../data/schema";
-import { pastEvents } from "../data/events";
+import { concertPath, pastEvents } from "../data/events";
 import { concertAnchor } from "../data/videos";
 ---
 
@@ -37,6 +37,7 @@ import { concertAnchor } from "../data/videos";
                 place={event.uiPlace}
                 info={event.info}
                 id={concertAnchor(event)}
+                href={concertPath(event)}
               >
                 <EventLinks event={event} />
                 <ConcertVideosStub slot="stub" event={event} />

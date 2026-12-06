@@ -7,9 +7,11 @@ interface Props {
   info?: string;
   /** Ancre de la carte, pour les liens venant des vidéos. */
   id?: string;
+  /** Page dédiée du concert : le titre devient un lien. */
+  href?: string;
 }
 
-const { year, day, title, place, info, id } = Astro.props;
+const { year, day, title, place, info, id, href } = Astro.props;
 ---
 
 <article class="event-card" id={id}>
@@ -19,7 +21,7 @@ const { year, day, title, place, info, id } = Astro.props;
       <div class="day">{day}</div>
     </div>
     <div class="event-info">
-      <h3>{title}</h3>
+      <h3>{href ? <a href={href} class="event-title-link">{title}</a> : title}</h3>
       {place && <p class="place">{place}</p>}
       {info && info.trim().length > 0 && (
         <p class="place">

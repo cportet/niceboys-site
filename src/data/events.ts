@@ -17,6 +17,10 @@ interface SiteEventConfig {
 }
 
 export interface SiteEvent {
+  /** Identifiant d'URL de la page du concert, ex. "2026-12-05-taninges". */
+  slug: string;
+  /** Ville, déduite de uiPlace ("📍 Taninges (74)" → "Taninges"). */
+  city: string;
   name: string;
   date: string;
   status: EventStatus;
@@ -53,6 +57,16 @@ function checkUiDay(date: string, uiDay: string, index: number) {
   }
 }
 
+/** "Ambérieu-En-Bugey" → "amberieu-en-bugey" */
+function slugify(text: string) {
+  return text
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
 export const events: SiteEvent[] = (eventsConfig as SiteEventConfig[]).map((item, index) => {
   if (!item.name || !item.date || !item.status || !item.venueName || !item.locationAddress || !item.uiDay || !item.uiPlace) {
     throw new Error(`Invalid event config at index ${index}: missing required fields.`);
@@ -67,7 +81,11 @@ export const events: SiteEvent[] = (eventsConfig as SiteEventConfig[]).map((item
   // Un concert "scheduled" dont la date est passée est considéré comme terminé, sans action manuelle
   const status: EventStatus = item.status === "scheduled" && new Date(item.date) < today ? "completed" : item.status;
 
+  const city = item.uiPlace.replace(/^📍\s*/u, "").replace(/\s*\([^)]*\)\s*$/u, "").trim();
+
   return {
+    slug: `${item.date}-${slugify(city)}`,
+    city,
     name: item.name,
     date: item.date,
     status,
@@ -81,6 +99,18 @@ export const events: SiteEvent[] = (eventsConfig as SiteEventConfig[]).map((item
     description: item.description || "Concert Nice Boys - Tribute Guns N' Roses"
   };
 });
+
+// Deux concerts le même jour dans la même ville : on refuse plutôt que de générer deux pages au même lien
+{
+  const seen = new Set<string>();
+  for (const event of events) {
+    if (seen.has(event.slug)) throw new Error(`Deux concerts ont la même adresse de page : /concerts/${event.slug}/`);
+    seen.add(event.slug);
+  }
+}
+
+/** Adresse de la page d'un concert. */
+export const concertPath = (event: SiteEvent) => `/concerts/${event.slug}/`;
 
 export const eventsByDateDesc = [...events].sort((a, b) => b.date.localeCompare(a.date));
 

@@ -87,6 +87,15 @@ Ajouter un objet en tête de liste :
   il quitte l'accueil, rejoint les anciens événements et la liste « Déjà sur scène à… ». Rien à modifier à la main.
 - Les vidéos du concert (playlist, extraits…) ne se mettent plus ici mais dans `src/data/videos.json` (voir ci-dessous).
 
+### Pages des concerts — `/concerts/AAAA-MM-JJ-ville/`
+
+Chaque concert de `events.json` a **automatiquement** sa page dédiée, avec une adresse fixe à partager
+(ex. `/concerts/2026-12-05-taninges/`, la ville étant tirée de `uiPlace`). Rien à créer à la main.
+On y trouve la date, le lieu, l'horaire, les liens, les boutons « Copier le lien » / « Partager »,
+les vidéos du concert (la principale en grand, les autres en liste) et la navigation vers les concerts voisins.
+Le titre des cartes de concert (accueil, anciens concerts) et le ticket « Voir le concert » des vidéos y mènent.
+Chaque page a ses données structurées `MusicEvent` et figure dans le sitemap.
+
 ### Vidéos — `src/data/videos.json`
 
 Une entrée par vidéo (ou par playlist / publication), liée ou non à un concert :

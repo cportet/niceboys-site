@@ -1052,6 +1052,146 @@ a.iconlink:hover{
 }
 .member__links a:hover { transform: translateY(-2px); border-color: var(--accent); }
 
+/* Lien vers la page dédiée d'un concert (titres des cartes) */
+.event-title-link,
+.gig__title-link { color: inherit; text-decoration: none; }
+.event-title-link:hover,
+.gig__title-link:hover { color: var(--accent); }
+.event-title-link::after { content: " →"; color: var(--accent); font-size: 0.9em; }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* Page dédiée d'un concert */
+.crumb { color: var(--text2); font-size: 0.85rem; margin-top: 1.6rem; }
+.crumb a { color: var(--accent); text-decoration: none; }
+.crumb a:hover { text-decoration: underline; }
+
+.chero {
+  position: relative;
+  margin-top: 1rem;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #3a2a1c;
+  background: #0a0807 url(/images/fire.jpg) center 70% / cover no-repeat;
+}
+.chero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10,8,7,.95) 0%, rgba(10,8,7,.85) 55%, rgba(10,8,7,.45) 100%);
+}
+.chero__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 2.2rem;
+  align-items: center;
+  padding: 2rem 2.2rem;
+}
+.chero__year { margin-top: 0.3rem; color: var(--text2); }
+.chero__status {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fire);
+  margin-bottom: 0.4rem;
+}
+.chero h1 { font-size: clamp(1.4rem, 4vw, 2.2rem); line-height: 1.05; }
+.chero__meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin-top: 0.6rem; font-size: 0.92rem; }
+.chero__meta b { color: var(--accent); font-weight: 700; margin-right: 0.3rem; }
+.chero__links { display: flex; flex-wrap: wrap; gap: 0.6rem 1.1rem; margin-top: 0.8rem; font-size: 0.9rem; }
+.chero__links a { white-space: nowrap; }
+.chero__share { align-self: start; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: rgba(0,0,0,0.65);
+  border: 1px solid #4a3826;
+  color: var(--cream);
+  border-radius: 999px;
+  padding: 0.45rem 0.85rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.pill-btn i { color: var(--accent); }
+.pill-btn:hover { border-color: var(--accent); }
+.pill-btn[hidden] { display: none; }
+
+.concert-videos__grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+.concert-videos__grid.is-solo { grid-template-columns: 1fr; }
+.feat {
+  position: relative;
+  display: block;
+  min-height: 300px;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: url(/images/fire.jpg) center 80% / cover;
+  color: var(--cream);
+  text-decoration: none;
+}
+.is-solo .feat { min-height: 340px; }
+.feat img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.feat::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, rgba(0,0,0,.25), rgba(0,0,0,.65)); }
+.feat .vcard__badge { z-index: 2; }
+.feat .vcard__play { position: absolute; z-index: 2; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 70px; height: 70px; }
+.feat:hover .vcard__play { transform: translate(-50%, -50%) scale(1.06); }
+.feat__caption {
+  position: absolute;
+  z-index: 2;
+  left: 1.2rem;
+  right: 1.2rem;
+  bottom: 1rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-shadow: 0 1px 3px #000;
+}
+.feat__caption small { display: block; color: #e7dccb; font-weight: 500; font-size: 0.82rem; }
+.concert-videos__side {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.concert-videos__label {
+  padding: 0.8rem 1.1rem 0.5rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+
+.concert-nav { display: flex; justify-content: space-between; gap: 16px; margin-top: 2.6rem; }
+.concert-nav > * { flex: 1; }
+.concert-nav a {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 0.9rem 1.1rem;
+  color: var(--cream);
+  font-weight: 700;
+  text-decoration: none;
+}
+.concert-nav a:hover { border-color: #4a3826; }
+.concert-nav small { display: block; color: var(--text2); font-weight: 500; font-size: 0.8rem; }
+.concert-nav__next { text-align: right; }
+
 /* Pied de page : retour des flammes + slogan */
 .site-footer {
   margin-top: auto;
@@ -1163,6 +1303,13 @@ a.iconlink:hover{
   .block { padding-top: 3.5rem; }
   .socials { grid-template-columns: 1fr; }
   .members { grid-template-columns: 1fr 1fr; }
+  .chero__inner { grid-template-columns: auto 1fr; gap: 1rem 1.1rem; padding: 1.4rem; }
+  .chero__share { grid-column: 1 / -1; order: 3; }
+  .chero .gig__day { font-size: 2.6rem; }
+  .concert-videos__grid { grid-template-columns: 1fr; }
+  .feat, .is-solo .feat { min-height: 210px; }
+  .concert-nav { flex-direction: column; }
+  .concert-nav > span { display: none; }
   .member:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .member__avatar { width: 84px; height: 84px; }
   .team--wide ul { max-width: 100%; }
