@@ -1,9 +1,8 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BackHomeLink from "../components/BackHomeLink.astro";
-import EventCard from "../components/EventCard.astro";
-import VideoPlaylistLink from "../components/VideoPlaylistLink.astro";
-import { videoEvents } from "../data/events";
+import VideoCard from "../components/VideoCard.astro";
+import { videos } from "../data/videos";
 ---
 
 <BaseLayout
@@ -15,38 +14,23 @@ import { videoEvents } from "../data/events";
     <section class="intro intro--wide">
       <h1 class="page-title">Nos concerts en vidéos</h1>
       <p class="align-left margin-bottom">
-        Cette page rassemble toutes les vidéos de concerts publiées pour Nice Boys.
+        Cette page rassemble toutes les vidéos publiées pour Nice Boys : concerts complets, extraits live, répètes…
       </p>
       <p class="align-left margin-bottom">
-        Tu peux y retrouver les playlists complètes de nos lives passés.
+        Quand une vidéo vient d'un concert, son ticket te renvoie vers la fiche du concert.
       </p>
     </section>
 
     <section class="upcoming">
-      <div class="events-grid">
-        {
-          videoEvents.length > 0 ? (
-            videoEvents.map((event) => (
-              event.videoPlaylistUrl ? (
-                <EventCard
-                  year={String(new Date(event.date).getFullYear())}
-                  day={event.uiDay}
-                  title={event.name}
-                  place={event.uiPlace}
-                  info={event.info}
-                >
-                  <VideoPlaylistLink
-                    href={event.videoPlaylistUrl}
-                    title={event.videoPlaylistTitle || `Playlist du concert - ${event.name}`}
-                  />
-                </EventCard>
-              ) : null
-            ))
-          ) : (
-            <EventCard year="-" day="" title="Aucune vidéo disponible pour le moment." />
-          )
-        }
-      </div>
+      {
+        videos.length > 0 ? (
+          <div class="videos">
+            {videos.map((video) => <VideoCard video={video} anchor />)}
+          </div>
+        ) : (
+          <p class="intro">Aucune vidéo disponible pour le moment.</p>
+        )
+      }
     </section>
 
     <div class="container center">

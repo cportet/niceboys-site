@@ -1,0 +1,46 @@
+---
+// "Talon" accroché à la carte d'un concert : liens vers ses vidéos (page des vidéos).
+// N'affiche rien si le concert n'a pas de vidéo.
+import type { SiteEvent } from "../data/events";
+import { videoHref, videosOfConcert } from "../data/videos";
+
+interface Props {
+  event: SiteEvent;
+}
+
+const concertVideos = videosOfConcert(Astro.props.event);
+const single = concertVideos.length === 1 ? concertVideos[0] : undefined;
+---
+
+{
+  single ? (
+    <a href={videoHref(single)} class="stub">
+      <span class="stub__play" aria-hidden="true"></span>
+      <span class="link-text">
+        Voir la vidéo du concert
+        <small>
+          {single.kindLabel} · {single.platform}
+        </small>
+      </span>
+      <i class="fa-solid fa-arrow-right link-arrow" aria-hidden="true"></i>
+    </a>
+  ) : (
+    concertVideos.length > 1 && (
+      <div class="stub stub--multi">
+        <span class="stub__play" aria-hidden="true"></span>
+        <div class="stub__list">
+          <span class="link-text">{concertVideos.length} vidéos du concert</span>
+          <ul role="list">
+            {concertVideos.map((video) => (
+              <li>
+                <a href={videoHref(video)}>
+                  {video.kindLabel} · {video.platform}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    )
+  )
+}

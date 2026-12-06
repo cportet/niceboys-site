@@ -13,9 +13,6 @@ interface SiteEventConfig {
   uiPlace?: string;
   sourceUrl?: string;
   venueUrl?: string;
-  videoPlaylistUrl?: string;
-  videoPlaylistName?: string;
-  videoPlaylistTitle?: string;
   description?: string;
 }
 
@@ -30,9 +27,6 @@ export interface SiteEvent {
   uiPlace: string;
   sourceUrl?: string;
   venueUrl?: string;
-  videoPlaylistUrl?: string;
-  videoPlaylistName?: string;
-  videoPlaylistTitle?: string;
   description: string;
 }
 
@@ -84,15 +78,11 @@ export const events: SiteEvent[] = (eventsConfig as SiteEventConfig[]).map((item
     uiPlace: item.uiPlace,
     sourceUrl: item.sourceUrl,
     venueUrl: item.venueUrl,
-    videoPlaylistUrl: item.videoPlaylistUrl,
-    videoPlaylistName: item.videoPlaylistName,
-    videoPlaylistTitle: item.videoPlaylistTitle,
     description: item.description || "Concert Nice Boys - Tribute Guns N' Roses"
   };
 });
 
 export const eventsByDateDesc = [...events].sort((a, b) => b.date.localeCompare(a.date));
-export const videoEvents = eventsByDateDesc.filter((event) => !!event.videoPlaylistUrl && event.videoPlaylistUrl.trim().length > 0);
 
 /** Tous les concerts à venir, du plus proche au plus lointain. */
 export const upcomingEvents = [...events]
@@ -100,5 +90,3 @@ export const upcomingEvents = [...events]
   .sort((a, b) => a.date.localeCompare(b.date));
 
 export const pastEvents = eventsByDateDesc.filter((event) => new Date(event.date) < today || event.status !== "scheduled");
-export const featuredVideoEvents = videoEvents.slice(0, 3);
-export const hasMoreVideoEvents = videoEvents.length > featuredVideoEvents.length;

@@ -1,35 +1,58 @@
 ---
-// Carte "playlist vidéo d'un concert" (accueil).
-import type { SiteEvent } from "../data/events";
+// Carte vidéo. Si la vidéo vient d'un concert, un "ticket" daté renvoie vers la carte du concert.
+import { concertHref, type SiteVideo } from "../data/videos";
 
 interface Props {
-  event: SiteEvent;
+  video: SiteVideo;
+  /** Ancre sur la carte (page des vidéos) pour les liens venant des concerts. */
+  anchor?: boolean;
 }
 
-const { event } = Astro.props;
+const { video, anchor = false } = Astro.props;
+const concert = video.concert;
 
-const date = new Date(`${event.date}T12:00:00Z`);
-const dateLabel = date.toLocaleDateString("fr-FR", {
-  timeZone: "UTC",
-  weekday: "short",
-  day: "numeric",
-  month: "long",
-  year: "numeric"
-});
-const place = event.uiPlace.replace(/^📍\s*/u, "").trim();
+const date = new Date(`${video.date}T12:00:00Z`);
+const dateLabel = date.toLocaleDateString("fr-FR", { timeZone: "UTC", day: "numeric", month: "long", year: "numeric" });
+
+let ticketDay = "";
+let ticketMonth = "";
+let concertPlace = "";
+if (concert) {
+  const concertDate = new Date(`${concert.date}T12:00:00Z`);
+  ticketDay = concertDate.toLocaleDateString("fr-FR", { timeZone: "UTC", day: "numeric" });
+  ticketMonth = concertDate.toLocaleDateString("fr-FR", { timeZone: "UTC", month: "short" });
+  concertPlace = concert.uiPlace.replace(/^📍\s*/u, "").trim();
+}
 ---
 
-<a
-  href={event.videoPlaylistUrl}
-  target="_blank"
-  rel="noopener"
-  class="vcard"
-  title={event.videoPlaylistTitle || `Playlist du concert - ${event.name}`}
->
-  <span class="vcard__thumb"><span class="vcard__play" aria-hidden="true"></span></span>
-  <span class="vcard__body">
-    <span class="vcard__date">{dateLabel}</span>
-    <span class="vcard__title">{event.name}</span>
-    <span class="vcard__place">{place}</span>
-  </span>
-</a>
+<article class="vcard" id={anchor ? video.id : undefined}>
+  <a href={video.url} target="_blank" rel="noopener" class="vcard__main" title={video.description}>
+    <span class="vcard__thumb">
+      {video.thumbnail && <img src={video.thumbnail} alt="" loading="lazy" decoding="async" />}
+      <span class="vcard__badge">{video.kindBadge}</span>
+      <span class="vcard__play" aria-hidden="true"></span>
+    </span>
+    <span class="vcard__body">
+      <span class="vcard__date">{dateLabel}</span>
+      <span class="vcard__title">{video.title}</span>
+      <span class="vcard__place">{video.kindLabel} · {video.platform}</span>
+    </span>
+  </a>
+  {
+    concert && (
+      <a href={concertHref(concert)} class="vcard__ticket">
+        <span class="ticket-date" aria-hidden="true">
+          {ticketMonth}
+          <b>{ticketDay}</b>
+        </span>
+        <span class="link-text">
+          Voir le concert
+          <small>
+            {concert.name} · {concertPlace}
+          </small>
+        </span>
+        <i class="fa-solid fa-arrow-right link-arrow" aria-hidden="true"></i>
+      </a>
+    )
+  }
+</article>
