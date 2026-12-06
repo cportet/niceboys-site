@@ -1,46 +1,29 @@
 ---
-// "Talon" accroché à la carte d'un concert : liens vers ses vidéos (page des vidéos).
-// N'affiche rien si le concert n'a pas de vidéo.
+// "Talon" accroché à la carte d'un concert : un seul lien vers sa carte vidéo,
+// quel que soit le nombre de vidéos. N'affiche rien si le concert n'a pas de vidéo.
 import type { SiteEvent } from "../data/events";
-import { videoHref, videosOfConcert } from "../data/videos";
+import { videoGroupHref, videoGroupOfConcert } from "../data/videos";
 
 interface Props {
   event: SiteEvent;
 }
 
-const concertVideos = videosOfConcert(Astro.props.event);
-const single = concertVideos.length === 1 ? concertVideos[0] : undefined;
+const group = videoGroupOfConcert(Astro.props.event);
+const count = group?.videos.length ?? 0;
+const kinds = group ? [...new Set(group.videos.map((v) => v.kindLabel))].join(", ") : "";
 ---
 
 {
-  single ? (
-    <a href={videoHref(single)} class="stub">
+  group && (
+    <a href={videoGroupHref(group)} class="stub">
       <span class="stub__play" aria-hidden="true"></span>
       <span class="link-text">
-        Voir la vidéo du concert
+        {count > 1 ? `Voir les ${count} vidéos du concert` : "Voir la vidéo du concert"}
         <small>
-          {single.kindLabel} · {single.platform}
+          {count > 1 ? `${kinds} · ${group.platforms}` : `${group.primary.kindLabel} · ${group.primary.platform}`}
         </small>
       </span>
       <i class="fa-solid fa-arrow-right link-arrow" aria-hidden="true"></i>
     </a>
-  ) : (
-    concertVideos.length > 1 && (
-      <div class="stub stub--multi">
-        <span class="stub__play" aria-hidden="true"></span>
-        <div class="stub__list">
-          <span class="link-text">{concertVideos.length} vidéos du concert</span>
-          <ul role="list">
-            {concertVideos.map((video) => (
-              <li>
-                <a href={videoHref(video)}>
-                  {video.kindLabel} · {video.platform}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
-    )
   )
 }

@@ -2,7 +2,7 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import BackHomeLink from "../components/BackHomeLink.astro";
 import VideoCard from "../components/VideoCard.astro";
-import { videos } from "../data/videos";
+import { videoGroups } from "../data/videos";
 ---
 
 <BaseLayout
@@ -23,15 +23,29 @@ import { videos } from "../data/videos";
 
     <section class="upcoming">
       {
-        videos.length > 0 ? (
+        videoGroups.length > 0 ? (
           <div class="videos">
-            {videos.map((video) => <VideoCard video={video} anchor />)}
+            {videoGroups.map((group) => <VideoCard group={group} anchor />)}
           </div>
         ) : (
           <p class="intro">Aucune vidéo disponible pour le moment.</p>
         )
       }
     </section>
+
+    <script is:inline>
+      // Arrivée depuis le talon d'un concert : ouvre directement la liste de ses vidéos
+      (function () {
+        var open = function () {
+          var id = decodeURIComponent(location.hash.slice(1));
+          var card = id && document.getElementById(id);
+          var more = card && card.querySelector("details.vcard__more");
+          if (more) more.open = true;
+        };
+        open();
+        window.addEventListener("hashchange", open);
+      })();
+    </script>
 
     <div class="container center">
       <BackHomeLink />
