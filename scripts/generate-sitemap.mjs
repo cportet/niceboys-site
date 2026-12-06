@@ -91,9 +91,23 @@ for (const htmlFile of htmlFiles) {
   const routePath = toRoutePath(htmlFile);
   if (!routePath) continue;
 
-  const sourceFile = sourceFileForRoute(routePath);
-  if (!existsSync(sourceFile)) continue;
-  const lastmod = gitLastModified(sourceFile) ?? formatDateToYmd(statSync(htmlFile).mtime);
+  let lastmod;
+  if (routePath.startsWith("/concerts/")) {
+    // Pages générées par concert : dernière modif de la page modèle ou des données (concerts, vidéos)
+    const dates = [
+      resolve(PAGES_DIR, "concerts", "[slug].astro"),
+      resolve(process.cwd(), "src", "data", "events.json"),
+      resolve(process.cwd(), "src", "data", "videos.json")
+    ]
+      .map(gitLastModified)
+      .filter(Boolean)
+      .sort();
+    lastmod = dates.at(-1) ?? formatDateToYmd(statSync(htmlFile).mtime);
+  } else {
+    const sourceFile = sourceFileForRoute(routePath);
+    if (!existsSync(sourceFile)) continue;
+    lastmod = gitLastModified(sourceFile) ?? formatDateToYmd(statSync(htmlFile).mtime);
+  }
   const meta = routeMeta[routePath] ?? { changefreq: DEFAULT_CHANGEFREQ, priority: DEFAULT_PRIORITY };
 
   sitemapEntries.push({

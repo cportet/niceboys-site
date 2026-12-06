@@ -1,7 +1,7 @@
 // Données structurées (JSON-LD schema.org) du site, construites à partir des données réelles
 // (events.json, contact.json, members.json). Utilisées via le composant <JsonLd data={...} />.
 import contactConfig from "./contact.json";
-import { eventStatusMap, eventsByDateDesc, type SiteEvent } from "./events";
+import { concertPath, eventStatusMap, eventsByDateDesc, type SiteEvent } from "./events";
 import { members } from "./members";
 import { videosOfConcert } from "./videos";
 
@@ -39,6 +39,12 @@ function buildPlace(event: SiteEvent): JsonLdObject {
   };
 }
 
+/** Autres pages décrivant le concert (événement Facebook, vidéos). */
+function concertSameAs(event: SiteEvent): JsonLdObject {
+  const urls = [event.sourceUrl, ...videosOfConcert(event).map((video) => video.url)].filter((url): url is string => !!url);
+  return urls.length > 0 ? { sameAs: urls } : {};
+}
+
 const eventDescription = (event: SiteEvent) => (event.info ? `${event.description} — ${event.info}` : event.description);
 
 /** Concert résumé, imbriqué dans le MusicGroup. */
@@ -54,7 +60,8 @@ function nestedEvent(event: SiteEvent): JsonLdObject {
     },
     location: buildPlace(event),
     description: eventDescription(event),
-    url: event.sourceUrl || videosOfConcert(event)[0]?.url || SITE_URL
+    url: `${SITE_URL}${concertPath(event)}`,
+    ...concertSameAs(event)
   };
 }
 
@@ -111,7 +118,8 @@ export function buildMusicEventSchema(event: SiteEvent): JsonLdObject {
     eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
     description: eventDescription(event),
     image: [SHARE_IMAGE_URL],
-    url: event.sourceUrl || `${SITE_URL}/`,
+    url: `${SITE_URL}${concertPath(event)}`,
+    ...concertSameAs(event),
     location: buildPlace(event),
     performer: {
       "@type": "MusicGroup",

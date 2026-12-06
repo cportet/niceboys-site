@@ -3,7 +3,7 @@
 // zéro, une ou plusieurs vidéos (playlist complète, extraits…).
 // Les vidéos d'un même concert sont regroupées en une seule carte ("pile").
 import videosConfig from "./videos.json";
-import { events, upcomingEvents, type SiteEvent } from "./events";
+import { concertPath, events, type SiteEvent } from "./events";
 
 export type VideoKind = "playlist" | "extrait" | "repete" | "clip" | "coulisses";
 
@@ -73,10 +73,8 @@ function youtubeThumbnail(url: URL): string | undefined {
 /** Ancre de la carte d'un concert (page des anciens concerts). */
 export const concertAnchor = (event: SiteEvent) => `concert-${event.date}`;
 
-/** Lien vers la carte d'un concert : accueil s'il est à venir, sinon page des anciens concerts. */
-export function concertHref(event: SiteEvent) {
-  return upcomingEvents.includes(event) ? "/" : `/anciens-evenements/#${concertAnchor(event)}`;
-}
+/** Lien vers un concert : sa page dédiée. */
+export const concertHref = (event: SiteEvent) => concertPath(event);
 
 const videosRaw: SiteVideo[] = (videosConfig as VideoConfig[]).map((item, index) => {
   if (!item.url || !item.kind || !item.date) {

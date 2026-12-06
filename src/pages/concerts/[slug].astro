@@ -1,0 +1,195 @@
+---
+// Page dédiée d'un concert, générée au build pour chaque entrée de events.json.
+// Adresse fixe à partager : /concerts/AAAA-MM-JJ-ville/
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import JsonLd from "../../components/JsonLd.astro";
+import { concertPath, events, upcomingEvents, type SiteEvent } from "../../data/events";
+import { buildMusicEventSchema } from "../../data/schema";
+import { videoGroupOfConcert } from "../../data/videos";
+
+export function getStaticPaths() {
+  return events.map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+
+interface Props {
+  event: SiteEvent;
+}
+
+const { event } = Astro.props;
+const isUpcoming = upcomingEvents.includes(event);
+
+const date = new Date(`${event.date}T12:00:00Z`);
+const format = (options: Intl.DateTimeFormatOptions) => date.toLocaleDateString("fr-FR", { timeZone: "UTC", ...options });
+const weekday = format({ weekday: "long" });
+const dayNumber = format({ day: "numeric" });
+const month = format({ month: "long" });
+const year = format({ year: "numeric" });
+const longDate = format({ weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+const statusLabel =
+  event.status === "cancelled" ? "Concert annulé" : event.status === "postponed" ? "Concert reporté" : isUpcoming ? "À venir" : "Concert passé";
+const address = event.locationAddress.replace(/,\s*France$/u, "");
+const info = event.info.trim();
+
+const group = videoGroupOfConcert(event);
+const mainVideo = group?.primary;
+const otherVideos = group ? group.videos.slice(1) : [];
+const publisher = (source?: string) => (source ? `posté par ${source}` : "Nice Boys");
+
+// Navigation chronologique entre les concerts
+const chrono = [...events].sort((a, b) => a.date.localeCompare(b.date));
+const index = chrono.indexOf(event);
+const previous = index > 0 ? chrono[index - 1] : undefined;
+const next = index < chrono.length - 1 ? chrono[index + 1] : undefined;
+
+const title = `Nice Boys au ${event.venueName}, ${event.city} – ${format({ day: "numeric", month: "long", year: "numeric" })}`;
+const description = `${isUpcoming ? "Concert à venir" : "Concert"} des Nice Boys, tribute Guns N' Roses, au ${event.venueName} (${address}) le ${longDate}${info ? `, ${info}` : ""}.${group ? ` ${group.videos.length > 1 ? `${group.videos.length} vidéos` : "Vidéo"} du concert.` : ""}`;
+---
+
+<BaseLayout title={title} canonicalPath={concertPath(event)} description={description} ogTitle={title} ogDescription={description}>
+  <JsonLd slot="head" data={buildMusicEventSchema(event)} />
+
+  <main class="container concert-page">
+    <nav class="crumb" aria-label="Fil d'Ariane">
+      <a href="/">Accueil</a> ›
+      {isUpcoming ? <a href="/">Prochains concerts</a> : <a href="/anciens-evenements/">Anciens concerts</a>} ›
+      <span>{event.venueName}</span>
+    </nav>
+
+    <header class="chero">
+      <div class="chero__inner">
+        <div class="gig__date poster" aria-hidden="true">
+          <span class="gig__weekday">— {weekday} —</span>
+          <span class="gig__day">{dayNumber}</span>
+          <span class="gig__month">{month}</span>
+          <span class="gig__weekday chero__year">{year}</span>
+        </div>
+        <div class="chero__text">
+          <p class="chero__status">{statusLabel}</p>
+          <h1 class="poster">Au {event.venueName}</h1>
+          <p class="visually-hidden">{longDate}</p>
+          <p class="chero__meta">
+            <span><b>Lieu</b> {address}</span>
+            {info && <span><b>Horaire</b> {info}</span>}
+          </p>
+          {
+            (event.sourceUrl || event.venueUrl) && (
+              <p class="chero__links">
+                {event.sourceUrl && <a class="inline-link" href={event.sourceUrl} target="_blank" rel="noopener">L'événement</a>}
+                {event.venueUrl && <a class="inline-link" href={event.venueUrl} target="_blank" rel="noopener">Page du lieu</a>}
+              </p>
+            )
+          }
+        </div>
+        <div class="chero__share">
+          <button type="button" class="pill-btn" data-copy-link>
+            <i class="fa-solid fa-link" aria-hidden="true"></i>
+            <span data-label>Copier le lien</span>
+          </button>
+          <button type="button" class="pill-btn" data-share hidden>
+            <i class="fa-solid fa-arrow-up-from-bracket" aria-hidden="true"></i>
+            Partager
+          </button>
+        </div>
+      </div>
+    </header>
+
+    {
+      mainVideo && (
+        <section class="block concert-videos">
+          <h2 class="poster">Le concert en vidéo</h2>
+          <div class:list={["concert-videos__grid", { "is-solo": otherVideos.length === 0 }]}>
+            <a href={mainVideo.url} target="_blank" rel="noopener" class="feat" title={mainVideo.description}>
+              {mainVideo.thumbnail && <img src={mainVideo.thumbnail} alt="" loading="lazy" decoding="async" />}
+              <span class="vcard__badge">{group!.badge}</span>
+              <span class="vcard__play" aria-hidden="true"></span>
+              <span class="feat__caption">
+                {mainVideo.title}
+                <small>
+                  {mainVideo.kindLabel} · {mainVideo.platform} · {publisher(mainVideo.source)}
+                </small>
+              </span>
+            </a>
+            {otherVideos.length > 0 && (
+              <div class="concert-videos__side">
+                <p class="concert-videos__label">
+                  {otherVideos.every((v) => v.source) ? "Aussi publiées par d'autres" : "Autres vidéos"} · {otherVideos.length}
+                </p>
+                <ul class="vlist" role="list">
+                  {otherVideos.map((video) => (
+                    <li>
+                      <a href={video.url} target="_blank" rel="noopener" title={video.description}>
+                        <span class="vlist__play" aria-hidden="true"></span>
+                        <span class="link-text">
+                          {video.title}
+                          <small>
+                            {video.platform} · {publisher(video.source)}
+                          </small>
+                        </span>
+                        <i class="fa-solid fa-arrow-up-right-from-square link-arrow" aria-hidden="true"></i>
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+      )
+    }
+
+    <nav class="concert-nav" aria-label="Autres concerts">
+      {
+        previous ? (
+          <a href={concertPath(previous)}>
+            <small>← Concert précédent</small>
+            {previous.venueName} · {previous.city}
+          </a>
+        ) : (
+          <span />
+        )
+      }
+      {
+        next ? (
+          <a href={concertPath(next)} class="concert-nav__next">
+            <small>Concert suivant →</small>
+            {next.venueName} · {next.city}
+          </a>
+        ) : (
+          <a href="/anciens-evenements/" class="concert-nav__next">
+            <small>→</small>
+            Tous les concerts
+          </a>
+        )
+      }
+    </nav>
+  </main>
+
+  <script is:inline>
+    (function () {
+      var url = location.origin + location.pathname;
+      var copyBtn = document.querySelector("[data-copy-link]");
+      var shareBtn = document.querySelector("[data-share]");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var label = copyBtn.querySelector("[data-label]");
+          var done = function () {
+            label.textContent = "Lien copié !";
+            setTimeout(function () { label.textContent = "Copier le lien"; }, 2000);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(done, function () { window.prompt("Lien du concert :", url); });
+          } else {
+            window.prompt("Lien du concert :", url);
+          }
+        });
+      }
+      if (shareBtn && navigator.share) {
+        shareBtn.hidden = false;
+        shareBtn.addEventListener("click", function () {
+          navigator.share({ title: document.title, url: url }).catch(function () {});
+        });
+      }
+    })();
+  </script>
+</BaseLayout>
