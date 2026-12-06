@@ -3,6 +3,7 @@
 import contactConfig from "./contact.json";
 import { eventStatusMap, eventsByDateDesc, type SiteEvent } from "./events";
 import { members } from "./members";
+import { videosOfConcert } from "./videos";
 
 // Point unique à changer le jour où le groupe aura son propre nom de domaine
 export const SITE_URL = "https://niceboys.pages.dev";
@@ -53,7 +54,7 @@ function nestedEvent(event: SiteEvent): JsonLdObject {
     },
     location: buildPlace(event),
     description: eventDescription(event),
-    url: event.sourceUrl || event.videoPlaylistUrl || SITE_URL
+    url: event.sourceUrl || videosOfConcert(event)[0]?.url || SITE_URL
   };
 }
 

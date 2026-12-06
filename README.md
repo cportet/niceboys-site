@@ -85,7 +85,32 @@ Ajouter un objet en tête de liste :
 - **Tous les concerts à venir** sont affichés sur l'accueil (« Prochain(s) rendez-vous »), calculés **au moment du build**.
 - Un concert `scheduled` dont la date est passée est **automatiquement traité comme `completed`** (rebuild quotidien à 5h UTC) :
   il quitte l'accueil, rejoint les anciens événements et la liste « Déjà sur scène à… ». Rien à modifier à la main.
-- Après le concert, ajouter si besoin la playlist vidéo : `videoPlaylistUrl`, `videoPlaylistName`, `videoPlaylistTitle`.
+- Les vidéos du concert (playlist, extraits…) ne se mettent plus ici mais dans `src/data/videos.json` (voir ci-dessous).
+
+### Vidéos — `src/data/videos.json`
+
+Une entrée par vidéo (ou par playlist / publication), liée ou non à un concert :
+
+```json
+{
+  "title": "B'ART le QG – extraits du live",
+  "url": "https://www.instagram.com/p/…/",
+  "kind": "extrait",
+  "date": "2026-12-05",
+  "concert": "2026-12-05",
+  "description": "Texte au survol (optionnel)"
+}
+```
+
+- `kind` : `playlist` (concert complet), `extrait` (extrait live), `repete`, `clip`, `coulisses`.
+- `date` : date de la vidéo (sert au tri, la plus récente en premier).
+- `concert` (optionnel) : **date du concert** dans `events.json`. Elle crée les liens croisés :
+  la carte du concert reçoit un talon « Voir la vidéo / N vidéos du concert », la carte vidéo un ticket « Voir le concert ».
+  Sans `concert`, la vidéo est autonome (répète, clip…). Une date qui ne correspond à aucun concert fait échouer le build.
+- Un concert peut avoir **plusieurs** vidéos (playlist + extraits…) : chacune apparaît dans le talon.
+- La plateforme (YouTube, Instagram, Facebook, TikTok) est déduite du lien. Un lien vers **une vidéo YouTube précise**
+  affiche sa vraie miniature ; une playlist ou un autre site garde la vignette flammes.
+- L'accueil montre les 3 vidéos les plus récentes, la page `/concerts-videos/` toutes.
 
 ### Photos du groupe — `src/data/group-photos.json`
 

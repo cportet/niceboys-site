@@ -356,11 +356,17 @@ p.margin-bottom{
   border: 1px solid var(--line);
   border-radius: var(--radius);
   overflow: hidden;
-  text-decoration: none;
-  color: inherit;
   transition: transform 0.2s ease, border-color 0.2s ease;
+  scroll-margin-top: 1.5rem;
 }
 .vcard:hover { transform: translateY(-4px); border-color: #4a3826; }
+.vcard__main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  text-decoration: none;
+  color: inherit;
+}
 .vcard__thumb {
   position: relative;
   height: 150px;
@@ -368,10 +374,28 @@ p.margin-bottom{
   display: flex;
   align-items: center;
   justify-content: center;
+  overflow: hidden;
 }
-.vcard__thumb::before { content: ""; position: absolute; inset: 0; background: rgba(0,0,0,0.45); }
+.vcard__thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vcard__thumb::before { content: ""; position: absolute; inset: 0; z-index: 1; background: rgba(0,0,0,0.45); }
+.vcard__badge {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  left: 10px;
+  background: #000;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--poster-font);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+}
 .vcard__play {
   position: relative;
+  z-index: 2;
   width: 54px;
   height: 54px;
   border-radius: 50%;
@@ -391,6 +415,79 @@ p.margin-bottom{
 .vcard__date { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.12em; color: var(--fire); text-transform: uppercase; }
 .vcard__title { color: var(--cream); font-size: 1.05rem; font-weight: 700; margin: 0.2rem 0; }
 .vcard__place { color: var(--text2); font-size: 0.88rem; }
+
+/* Liens croisés concert <-> vidéo : bordure pointillée "ticket", réservée à cet usage */
+.vcard__ticket,
+.stub {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  border-top: 1px dashed #4a3826;
+  padding: 0.75rem 1.1rem;
+  color: var(--cream);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-decoration: none;
+  text-align: left;
+}
+a.vcard__ticket:hover,
+a.stub:hover { background: rgba(255,194,26,0.08); }
+.stub { background: linear-gradient(90deg, rgba(255,194,26,0.10), rgba(255,106,19,0.04)); padding-left: 1.2rem; padding-right: 1.2rem; }
+.link-text small { display: block; color: var(--text2); font-weight: 500; font-size: 0.78rem; }
+.link-arrow { margin-left: auto; color: var(--accent); }
+.ticket-date {
+  flex: 0 0 auto;
+  font-family: var(--poster-font);
+  text-transform: uppercase;
+  background: var(--accent);
+  color: #120c05;
+  border-radius: 6px;
+  padding: 0.3rem 0.5rem;
+  font-size: 0.7rem;
+  line-height: 1;
+  text-align: center;
+  min-width: 2.6rem;
+}
+.ticket-date b { display: block; font-size: 1.05rem; font-weight: 400; }
+.stub__play {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  align-self: flex-start;
+}
+.stub:not(.stub--multi) .stub__play { align-self: center; }
+.stub__play::after {
+  content: "";
+  border-left: 10px solid #120c05;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  margin-left: 3px;
+}
+.stub__list ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.45rem; }
+.stub__list a {
+  display: inline-block;
+  border: 1px solid #4a3826;
+  background: #000;
+  border-radius: 999px;
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+}
+.stub__list a:hover { border-color: var(--accent); }
+
+/* Carte atteinte par un lien croisé : elle s'illumine brièvement */
+.vcard:target,
+.event-card:target { animation: target-glow 2.2s ease-out 1; }
+@keyframes target-glow {
+  0%, 35% { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(255,194,26,0.35), 0 0 28px rgba(255,106,19,0.35); }
+  100% { border-color: var(--line); box-shadow: none; }
+}
 
 .sep { margin: 0 0.6rem; color: var(--text2); }
 
@@ -643,7 +740,14 @@ main > section + section { margin-top: 2.8rem; }
   border-radius: var(--radius);
   overflow: hidden;
   display: flex;
+  flex-direction: column;
   border: 1px solid var(--line);
+  scroll-margin-top: 1.5rem;
+}
+
+.event-card__main {
+  display: flex;
+  flex: 1;
 }
 
 .event-date {
@@ -990,6 +1094,6 @@ a.iconlink:hover{
     border-radius: 10px;
     height: 44px;
   }
-  .event-card { flex-direction: column; }
+  .event-card__main { flex-direction: column; }
   .event-date { width: 100%; border-right: none; border-bottom: 1px solid var(--line); }
 }

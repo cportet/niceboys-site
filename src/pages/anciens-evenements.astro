@@ -3,9 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import BackHomeLink from "../components/BackHomeLink.astro";
 import EventCard from "../components/EventCard.astro";
 import EventLinks from "../components/EventLinks.astro";
+import ConcertVideosStub from "../components/ConcertVideosStub.astro";
 import JsonLd from "../components/JsonLd.astro";
 import { buildMusicEventSchema } from "../data/schema";
 import { pastEvents } from "../data/events";
+import { concertAnchor } from "../data/videos";
 ---
 
 <BaseLayout
@@ -34,8 +36,10 @@ import { pastEvents } from "../data/events";
                 title={event.name}
                 place={event.uiPlace}
                 info={event.info}
+                id={concertAnchor(event)}
               >
                 <EventLinks event={event} />
+                <ConcertVideosStub slot="stub" event={event} />
               </EventCard>
             ))
           ) : (
