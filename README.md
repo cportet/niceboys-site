@@ -107,7 +107,12 @@ Une entrée par vidéo (ou par playlist / publication), liée ou non à un conce
 - `concert` (optionnel) : **date du concert** dans `events.json`. Elle crée les liens croisés :
   la carte du concert reçoit un talon « Voir la vidéo / N vidéos du concert », la carte vidéo un ticket « Voir le concert ».
   Sans `concert`, la vidéo est autonome (répète, clip…). Une date qui ne correspond à aucun concert fait échouer le build.
-- Un concert peut avoir **plusieurs** vidéos (playlist + extraits…) : chacune apparaît dans le talon.
+- Un concert peut avoir **plusieurs** vidéos (playlist, extraits postés à droite à gauche…) : elles sont regroupées
+  sur **une seule carte** (« pile ») avec le nombre de vidéos et une liste dépliable ; le talon du concert reste un seul lien.
+- `source` (optionnel) : qui a publié la vidéo si ce n'est pas le groupe (ex. `"B'ART le QG"`), affiché « posté par … ».
+  Dans une pile, les vidéos **du groupe** passent en premier (la playlist complète en tête) et donnent la vignette ;
+  celles publiées par d'autres viennent après, car le groupe ne maîtrise pas leur éventuelle suppression.
+- `title` est facultatif pour une vidéo liée à un concert : sans titre, elle est nommée « Extrait live 1, 2… ».
 - La plateforme (YouTube, Instagram, Facebook, TikTok) est déduite du lien. Un lien vers **une vidéo YouTube précise**
   affiche sa vraie miniature ; une playlist ou un autre site garde la vignette flammes.
 - L'accueil montre les 3 vidéos les plus récentes, la page `/concerts-videos/` toutes.

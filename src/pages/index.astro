@@ -3,7 +3,7 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import GigCard from "../components/GigCard.astro";
 import GroupCarousel from "../components/GroupCarousel.astro";
 import VideoCard from "../components/VideoCard.astro";
-import { featuredVideos, hasMoreVideos } from "../data/videos";
+import { featuredVideoGroups, hasMoreVideoGroups } from "../data/videos";
 import JsonLd from "../components/JsonLd.astro";
 import { buildMusicEventSchema, buildMusicGroupSchema } from "../data/schema";
 import {
@@ -84,10 +84,10 @@ const upcomingEventsSchema = upcomingEvents.map(buildMusicEventSchema);
     <section class="block" id="videos">
       <h2 class="poster">Concerts en vidéo</h2>
       <div class="videos">
-        {featuredVideos.map((video) => <VideoCard video={video} />)}
+        {featuredVideoGroups.map((group) => <VideoCard group={group} />)}
       </div>
       {
-        hasMoreVideos && (
+        hasMoreVideoGroups && (
           <p class="section-action">
             <a class="inline-link" href="/concerts-videos/">Voir plus de vidéos</a>
           </p>
