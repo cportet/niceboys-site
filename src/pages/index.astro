@@ -5,7 +5,7 @@ import GroupCarousel from "../components/GroupCarousel.astro";
 import VideoCard from "../components/VideoCard.astro";
 import { featuredVideoGroups, hasMoreVideoGroups } from "../data/videos";
 import JsonLd from "../components/JsonLd.astro";
-import { buildMusicEventSchema, buildMusicGroupSchema } from "../data/schema";
+import { buildMusicEventSchema, buildMusicGroupSchema, buildWebSiteSchema } from "../data/schema";
 import {
   pastEvents,
   upcomingEvents
@@ -29,6 +29,7 @@ const upcomingEventsSchema = upcomingEvents.map(buildMusicEventSchema);
   title="Nice Boys – Tribute Guns N' Roses en France | Concerts live & booking"
   canonicalPath="/"
 >
+  <JsonLd slot="head" data={buildWebSiteSchema()} />
   <JsonLd slot="head" data={musicGroupSchema} />
   {upcomingEventsSchema.length > 0 && <JsonLd slot="head" data={upcomingEventsSchema} />}
 
