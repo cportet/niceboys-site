@@ -4,7 +4,7 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import JsonLd from "../../components/JsonLd.astro";
 import { concertPath, events, upcomingEvents, type SiteEvent } from "../../data/events";
-import { buildMusicEventSchema } from "../../data/schema";
+import { buildBreadcrumbSchema, buildMusicEventSchema } from "../../data/schema";
 import { videoGroupOfConcert } from "../../data/videos";
 
 export function getStaticPaths() {
@@ -42,12 +42,20 @@ const index = chrono.indexOf(event);
 const previous = index > 0 ? chrono[index - 1] : undefined;
 const next = index < chrono.length - 1 ? chrono[index + 1] : undefined;
 
+// Fil d'Ariane pour Google (même chemin que celui affiché, sans doublon de l'accueil)
+const breadcrumb = buildBreadcrumbSchema([
+  { name: "Accueil", path: "/" },
+  ...(isUpcoming ? [] : [{ name: "Anciens concerts", path: "/anciens-evenements/" }]),
+  { name: event.venueName, path: concertPath(event) }
+]);
+
 const title = `Nice Boys au ${event.venueName}, ${event.city} – ${format({ day: "numeric", month: "long", year: "numeric" })}`;
 const description = `${isUpcoming ? "Concert à venir" : "Concert"} des Nice Boys, tribute Guns N' Roses, au ${event.venueName} (${address}) le ${longDate}${info ? `, ${info}` : ""}.${group ? ` ${group.videos.length > 1 ? `${group.videos.length} vidéos` : "Vidéo"} du concert.` : ""}`;
 ---
 
 <BaseLayout title={title} canonicalPath={concertPath(event)} description={description} ogTitle={title} ogDescription={description}>
   <JsonLd slot="head" data={buildMusicEventSchema(event)} />
+  <JsonLd slot="head" data={breadcrumb} />
 
   <main class="container concert-page">
     <nav class="crumb" aria-label="Fil d'Ariane">

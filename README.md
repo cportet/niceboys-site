@@ -67,7 +67,7 @@ Ajouter un objet en tête de liste :
   "status": "scheduled",
   "venueName": "Nom de la salle",
   "locationAddress": "Ville, Département, France",
-  "info": "Infos pratiques (horaire, entrée…) ou vide",
+  "info": "20h30 (horaire, entrée…) ou vide",
   "uiDay": "Jeu. 31 Décembre",
   "uiPlace": "📍 Ville (01)",
   "sourceUrl": "https://www.facebook.com/events/…",
@@ -77,6 +77,9 @@ Ajouter un objet en tête de liste :
 
 - `status` : `scheduled` (à venir), `completed` (passé), `cancelled`, `postponed`.
 - `date` au format `AAAA-MM-JJ` ; `uiDay` et `uiPlace` sont les textes affichés.
+- `info` : la **première heure** écrite (« 20h30 », « 21h ») devient l'heure de début pour Google (heure de Paris).
+  Mettre l'heure du concert en premier (« 20h30 – entrée libre », pas « ouverture 19h, concert 21h »).
+- `locationAddress` : `"Rue, CP Ville, Département, France"` ou `"Ville, Département, France"` (découpée en adresse structurée pour Google).
 - `uiDay` est **vérifié au build** : jour de la semaine abrégé + numéro + mois (« Sam. 5 Décembre »).
   S'il ne correspond pas à `date`, le build échoue avec le texte attendu.
 - Liens optionnels : `sourceUrl` = page **de l'événement** (bouton « Plus d'infos sur l'événement ») ;
@@ -200,7 +203,13 @@ Un seul endroit : `src/data/members.json`. Il alimente les cartes de la page « 
 
 ### Données structurées (JSON-LD)
 
-- Tout passe par `src/data/schema.ts` (`buildMusicGroupSchema()`, `buildMusicEventSchema()`) et le composant `<JsonLd slot="head" data={…} />`.
+- Tout passe par `src/data/schema.ts` et le composant `<JsonLd slot="head" data={…} />` :
+  `buildWebSiteSchema()` + `buildMusicGroupSchema()` (accueil), `buildMusicGroupSchema()` (groupe),
+  `buildMusicEventSchema()` (concerts), `buildBreadcrumbSchema()` (pages concert).
+- Le groupe a un identifiant stable (`@id` `…/#groupe`) : les concerts y renvoient comme `performer`.
+- `eventStatus` : uniquement des valeurs schema.org (`EventScheduled`, `EventCancelled`, `EventPostponed`…).
+  `EventCompleted` **n'existe pas** : un concert passé reste `EventScheduled`.
+- Vérifier après modification avec le [test des résultats enrichis](https://search.google.com/test/rich-results) et le [validateur schema.org](https://validator.schema.org/).
 - **Jamais de données inventées ou fictives** (faux liens, faux membres, images inexistantes) : seulement les données réelles du site.
 - Pas de chaîne YouTube dans `sameAs` tant que le groupe n'a pas sa propre chaîne (les vidéos actuelles sont sur une chaîne personnelle).
 

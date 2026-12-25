@@ -34,9 +34,11 @@ export interface SiteEvent {
   description: string;
 }
 
+// Statut schema.org (JSON-LD). "EventCompleted" n'existe pas dans schema.org : un concert passé
+// qui a bien eu lieu reste "EventScheduled" (c'est la date qui dit qu'il est passé).
 export const eventStatusMap = {
   scheduled: "https://schema.org/EventScheduled",
-  completed: "https://schema.org/EventCompleted",
+  completed: "https://schema.org/EventScheduled",
   cancelled: "https://schema.org/EventCancelled",
   postponed: "https://schema.org/EventPostponed"
 } as const;
